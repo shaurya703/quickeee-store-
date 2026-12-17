@@ -50,7 +50,7 @@ function SearchBox({ className }: { className?: string }) {
 export function Header() {
   const wishCount = useWishlistStore((s) => s.ids.length);
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-ink bg-paper/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-30 border-b-2 border-ink bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:gap-6 md:px-8">
         <Link
           to="/"

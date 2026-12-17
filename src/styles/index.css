@@ -205,4 +205,9 @@
   .no-print {
     display: none !important;
   }
+  /* The receipt prints flat: no hard shadows or highlighter fills eating toner. */
+  .card,
+  section {
+    box-shadow: none !important;
+  }
 }
