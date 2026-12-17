@@ -1,6 +1,7 @@
 import { cn } from "@/lib/cn";
 import { formatINR } from "@/lib/money";
 import type { Totals } from "@/lib/pricing";
+import type { Order } from "@/store/orders";
 
 export interface FactsNumbers {
   itemCount: number;
@@ -103,5 +104,17 @@ export function factsFromTotals(totals: Totals): FactsNumbers {
     couponDiscount: totals.couponDiscount,
     deliveryFee: totals.deliveryFee,
     payable: totals.payable,
+  };
+}
+
+export function factsFromOrder(order: Order): FactsNumbers {
+  return {
+    itemCount: order.items.reduce((n, i) => n + i.qty, 0),
+    totalMrp: order.totalMrp,
+    productDiscount: order.productDiscount,
+    couponCode: order.couponCode,
+    couponDiscount: order.couponDiscount,
+    deliveryFee: order.deliveryFee,
+    payable: order.amount,
   };
 }
