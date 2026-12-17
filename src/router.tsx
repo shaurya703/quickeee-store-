@@ -1,11 +1,15 @@
-import { createRootRoute, createRoute, createRouter, Link } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  Link,
+  lazyRouteComponent,
+} from "@tanstack/react-router";
 import { RootLayout } from "@/components/layout/RootLayout";
 import { listingSearchSchema } from "@/features/listing/search";
 import { BagPage } from "@/routes/BagPage";
-import { CheckoutPage } from "@/routes/CheckoutPage";
 import { CouponsPage } from "@/routes/CouponsPage";
 import { ListingPage, ListingSkeleton } from "@/routes/ListingPage";
-import { SuccessPage } from "@/routes/SuccessPage";
 import { fetchProducts } from "@/services/catalog";
 
 function NotFound() {
@@ -41,15 +45,16 @@ const couponsRoute = createRoute({
 const checkoutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/checkout",
-  component: CheckoutPage,
+  // Checkout and success load on demand (preloaded on hover/focus of their links).
+  component: lazyRouteComponent(() => import("@/routes/CheckoutPage"), "CheckoutPage"),
 });
 const successRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/success",
-  component: SuccessPage,
+  component: lazyRouteComponent(() => import("@/routes/SuccessPage"), "SuccessPage"),
 });
 
-const routeTree = rootRoute.addChildren([
+export const routeTree = rootRoute.addChildren([
   listingRoute,
   bagRoute,
   couponsRoute,
