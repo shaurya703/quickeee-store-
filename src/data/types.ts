@@ -41,8 +41,7 @@ export interface Variant {
 }
 
 export type CouponKind =
-  | { type: "flat"; amount: number }
-  | { type: "percent"; percent: number; cap: number };
+  { type: "flat"; amount: number } | { type: "percent"; percent: number; cap: number };
 
 export interface Coupon {
   code: string;

@@ -8,10 +8,7 @@ export const COUPONS: Coupon[] = [
     kind: { type: "flat", amount: 100 },
     minOrder: 499,
     expiresOn: "2027-03-31",
-    terms: [
-      "Valid on orders of ₹499 or more, after product discounts.",
-      "One coupon per order.",
-    ],
+    terms: ["Valid on orders of ₹499 or more, after product discounts.", "One coupon per order."],
   },
   {
     code: "STACK200",

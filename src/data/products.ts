@@ -507,9 +507,9 @@ export const PRODUCTS: Product[] = [
     accent: "#212121",
     highlight: "Full-grain leather lever buckle",
     sizes: [
-      size("s", "S (24–30\")", 2999, 3999),
-      size("m", "M (30–36\")", 2999, 3999),
-      size("l", "L (36–42\")", 2999, 3999),
+      size("s", 'S (24–30")', 2999, 3999),
+      size("m", 'M (30–36")', 2999, 3999),
+      size("l", 'L (36–42")', 2999, 3999),
     ],
     rating: 4.7,
     rank: 39,
