@@ -163,6 +163,12 @@
 @utility field-error {
   @apply mt-1.5 flex items-start gap-1.5 text-sm font-medium text-hot;
 }
+@utility rule-thick {
+  border-top: 6px solid var(--color-ink);
+}
+@utility rule-mid {
+  border-top: 3px solid var(--color-ink);
+}
 @utility highlighter {
   background: linear-gradient(
     100deg,
